@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCA Placement Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> Placement<span class="highlight">Pro</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#companies">Companies</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#eligibility">Check Eligibility</a></li>
+        </ul>
+        <button class="btn-primary" id="loginBtn">Student Login</button>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="animate-up">Shape Your Future Career</h1>
+            <p class="animate-up delay-1">The ultimate platform for MCA placement management. Explore top companies, check your eligibility, and apply with a single click.</p>
+            <div class="hero-btns animate-up delay-2">
+                <a href="#companies" class="btn-primary">Explore Companies</a>
+                <a href="#eligibility" class="btn-secondary">Am I Eligible?</a>
+            </div>
+            <div class="stats animate-up delay-3">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Companies</p>
+                </div>
+                <div class="stat-item">
+                    <h3>12 LPA</h3>
+                    <p>Highest Package</p>
+                </div>
+                <div class="stat-item">
+                    <h3>95%</h3>
+                    <p>Placement Rate</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual animate-fade">
+             <!-- Abstract decorative circles -->
+             <div class="circle circle-1"></div>
+             <div class="circle circle-2"></div>
+        </div>
+    </header>
+
+    <section id="companies" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Top Recruiters</h2>
+                <p>Leading tech giants looking for talent like you.</p>
+            </div>
+            <div class="companies-grid" id="companiesGrid">
+                <!-- Companies will be injected here via JS -->
+                 <div class="loading-spinner">Loading companies...</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="section bg-light">
+        <div class="container">
+            <div class="split-layout">
+                <div class="form-container">
+                    <h2>Student Registration</h2>
+                    <p>Join the placement drive today.</p>
+                    <form id="registrationForm">
+                        <div class="input-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="rollNo">Roll Number</label>
+                            <input type="text" id="rollNo" placeholder="MCA/2026/001" required>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="cgpa">Current CGPA</label>
+                                <input type="number" id="cgpa" step="0.01" min="0" max="10" placeholder="e.g. 8.5" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="backlogs">Active Backlogs</label>
+                                <input type="number" id="backlogs" min="0" value="0" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Key Skills</label>
+                            <div class="skills-input">
+                                <input type="text" id="skillInput" placeholder="Type a skill and press Enter">
+                                <div class="tags-container" id="skillsTags"></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Register Now</button>
+                    </form>
+                </div>
+                <div class="info-panel">
+                    <h3>Why Register?</h3>
+                    <ul class="benefit-list">
+                        <li><i class="fa-solid fa-check-circle"></i> Instant Eligibility Check</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Direct Application to Companies</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Real-time status updates</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Exclusive preparation materials</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="eligibility" class="section">
+        <div class="container">
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h2>Creating Opportunities</h2>
+                    <p>Use our smart tool to check which companies you are eligible for based on your academic score.</p>
+                </div>
+                
+                <div class="calculator-card">
+                    <div class="calc-input">
+                        <label>Enter your CGPA</label>
+                        <input type="number" id="checkCgpa" placeholder="0.0 - 10.0" step="0.1">
+                        <button id="checkBtn" class="btn-primary">Check Eligibility</button>
+                    </div>
+                </div>
+
+                <div class="results-area" id="eligibilityResults">
+                    <p class="placeholder-text">Enter your CGPA above to see eligible companies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>Placement<span class="highlight">Pro</span></h3>
+                <p>Empowering MCA students to achieve their dream careers.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Support</a>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 PlacementPro. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
